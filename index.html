@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============ SEO ============ -->
+  <title>Bits &amp; Works | Digital Studio for Websites, Apps, SEO &amp; Business Systems</title>
+  <meta name="description" content="Bits &amp; Works is an Ontario digital studio building websites, custom apps, local SEO and business systems for ambitious teams. One connected team, from strategy to launch.">
+  <meta name="keywords" content="digital studio Ontario, website design, custom web application development, local SEO, business systems, digital menu boards, small business technology">
+  <meta name="author" content="Bits &amp; Works">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F2A44">
+  <link rel="canonical" href="https://bitsandworks.com/">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bits &amp; Works — Digital Studio for Websites, Apps, SEO &amp; Business Systems">
+  <meta property="og:description" content="Websites, custom apps, local SEO and business systems, delivered by one connected Ontario-based team.">
+  <meta property="og:url" content="https://bitsandworks.com/">
+  <meta property="og:image" content="images/case-restaurant-photo.jpg">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon: teal hexagon (swap for images/favicon.png if you make one) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50 4 92 28 92 72 50 96 8 72 8 28' fill='%230F2A44' stroke='%234FD1E0' stroke-width='8'/%3E%3C/svg%3E">
+
+  <!-- Structured data for Google (local business) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Bits & Works",
+    "description": "Website design, custom software, local search optimization, digital operations and business systems for ambitious teams.",
+    "telephone": "+1-519-992-6711",
+    "email": "patelraj.ca@outlook.com",
+    "areaServed": "Canada, United States, and worldwide",
+    "address": { "@type": "PostalAddress", "addressRegion": "ON", "addressCountry": "CA" },
+    "priceRange": "$$",
+    "url": "https://bitsandworks.com/"
+  }
+  </script>
+
+  <!-- Flag that JS is running (enables preloader + accordion collapse) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Animation libraries (CDN). The site still works if these fail to load. -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <!-- Reusable hexagon shape (referenced with <use href="#hex">) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="hex" viewBox="0 0 100 100">
+      <polygon points="50 2 93 26 93 74 50 98 7 74 7 26" vector-effect="non-scaling-stroke"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= PRELOADER ================= -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__hex-wrap">
+        <svg viewBox="0 0 100 100">
+          <polygon class="preloader__track" points="50 2 93 26 93 74 50 98 7 74 7 26"/>
+          <polygon class="preloader__hex" points="50 2 93 26 93 74 50 98 7 74 7 26" pathLength="1"/>
+        </svg>
+        <span class="preloader__count" data-preloader-count>0</span>
+      </div>
+      <p class="preloader__brand">Bits &amp; Works</p>
+    </div>
+  </div>
+
+  <!-- Custom cursor (desktop only, enabled by JS) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__inner"></span></div>
+
+  <!-- ================= 1. NAVBAR ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="logo" aria-label="Bits &amp; Works — home">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#hex" class="logo__outer"/>
+          <polygon class="logo__inner" points="50 30 67 40 67 60 50 70 33 60 33 40"/>
+        </svg>
+        <span class="logo__text">
+          <span class="logo__name">Bits &amp; Works</span>
+          <span class="logo__tag">Digital Studio</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Main">
+        <a class="nav__link" href="#work">Work</a>
+        <a class="nav__link" href="#services">Services</a>
+        <a class="nav__link" href="#pricing">Pricing</a>
+        <a class="nav__link" href="#about">About</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm nav__call magnetic" href="sms:+15199926711?body=Hi%20Raj%2C%20I%27d%20like%20a%20quote%20for%20my%20business%20website.">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text 519-992-6711
+      </a>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile full-screen menu -->
+  <div class="mobile-menu" id="mobile-menu" inert>
+    <nav class="mobile-menu__links" aria-label="Mobile">
+      <a href="#work" style="--i:0">Work</a>
+      <a href="#services" style="--i:1">Services</a>
+      <a href="#pricing" style="--i:2">Pricing</a>
+      <a href="#about" style="--i:3">About</a>
+      <a href="#contact" style="--i:4">Contact</a>
+    </nav>
+    <div class="mobile-menu__footer">
+      <a class="btn btn--primary" href="sms:+15199926711">Text 519-992-6711</a>
+      <a class="mobile-menu__email" href="tel:+15199926711">or call +1 (519) 992-6711</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ================= 2. HERO ================= -->
+    <section class="section hero" id="home">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <svg class="hex-float" data-speed="0.6" style="--size:340px; top:14%; right:-90px;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="1.2" style="--size:120px; top:58%; right:18%;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="0.9" style="--size:180px; top:20%; left:-60px; --o:.12;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container hero__content">
+        <p class="eyebrow" data-hero-fade>Ontario · Digital studio for ambitious teams</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Digital work.</span></span>
+          <span class="line"><span>Built for</span></span>
+          <span class="line"><span><em>what's next.</em></span></span>
+        </h1>
+        <p class="hero__sub" data-hero-fade>Websites, custom software, search growth and business systems — brought together by a close-knit team that can take on the whole project.</p>
+        <div class="hero__actions" data-hero-fade>
+          <a class="btn btn--primary magnetic" href="#contact">Get a fixed quote</a>
+          <a class="btn btn--ghost magnetic" href="#work">See the work</a>
+        </div>
+        <ul class="hero__proof" data-hero-fade aria-label="Why Bits &amp; Works">
+          <li>One team from plan to launch</li>
+          <li>Clear scope and communication</li>
+          <li>You own what we build</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-visual__window">
+          <div class="hero-visual__chrome">
+            <span class="hero-visual__lights"><i></i><i></i><i></i></span>
+            <span class="hero-visual__address">PROJECT PREVIEW</span>
+            <span class="hero-visual__status"><i></i> IN PROGRESS</span>
+          </div>
+          <div class="hero-visual__body">
+            <div class="hero-visual__sidebar">
+              <span class="hero-visual__mark"><svg aria-hidden="true"><use href="#hex"/></svg></span>
+              <i></i><i></i><i></i><i></i>
+              <span class="hero-visual__sidebar-dot"></span>
+            </div>
+            <div class="hero-visual__page">
+              <span class="hero-visual__eyebrow">DESIGN · BUILD · LAUNCH</span>
+              <strong>Work that fits<br>your business.</strong>
+              <span class="hero-visual__copy">Digital experiences, built around how your team works.</span>
+              <span class="hero-visual__button">Start a project <b>↗</b></span>
+              <div class="hero-visual__tiles">
+                <span><i class="hero-visual__tile-icon hero-visual__tile-icon--web"></i>WEB</span>
+                <span><i class="hero-visual__tile-icon hero-visual__tile-icon--app"></i>SOFTWARE</span>
+                <span><i class="hero-visual__tile-icon hero-visual__tile-icon--growth"></i>GROWTH</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual__foot"><span>STRATEGY</span><i></i><span>DESIGN</span><i></i><span>DELIVERY</span></div>
+        </div>
+        <div class="hero-visual__note"><span><i></i></span><div><strong>Good work, in progress.</strong><small>One team. From idea to launch.</small></div></div>
+      </div>
+
+      <!-- Marquee: the second list is a duplicate for a seamless loop (keep both in sync) -->
+      <div class="marquee hero__marquee" data-hero-fade aria-label="What we build">
+        <div class="marquee__track">
+          <ul class="marquee__list">
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-restaurant-photo.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Restaurant platforms</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-invoice-dashboard.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Custom software</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/menu-boards.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Digital menu boards</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-nas-access.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Business systems</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-auto-photo.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Search growth</span></li>
+          </ul>
+          <ul class="marquee__list" aria-hidden="true">
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-restaurant-photo.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Restaurant platforms</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-invoice-dashboard.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Custom software</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/menu-boards.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Digital menu boards</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-nas-access.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Business systems</span></li>
+            <li class="marquee__item"><span class="marquee__thumb"><img src="images/case-auto-photo.jpg" alt="" width="800" height="600"></span><span class="marquee__label">Search growth</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. WORK ================= -->
+    <!-- Client names are intentionally omitted from these case studies. -->
+    <section class="section work" id="work">
+      <svg class="hex-float" data-speed="0.7" style="--size:300px; top:-40px; right:-120px;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">The work</p>
+          <h2 class="section-title" data-reveal>
+            <span class="line"><span>Built to bring</span></span>
+            <span class="line"><span>customers <em>in</em></span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+          <p class="section-lead">A selection of real work across customer-facing websites, search growth and the systems teams rely on every day. Client identities are kept private.</p>
+        </header>
+
+        <div class="work__grid">
+          <article class="work-card" data-fade>
+            <a class="work-card__link" href="#contact">
+              <div class="work-card__media reveal-img"><img src="images/case-restaurant-photo.jpg" alt="Food photography from a multi-location restaurant project" width="1200" height="900" loading="lazy"></div>
+              <span class="work-card__badge work-card__badge--live">10 locations</span>
+              <div class="work-card__info">
+                <span class="work-card__cat">Restaurant platform · 10 locations</span>
+                <h3 class="work-card__title">One experience across every location</h3>
+                <p class="work-card__result">A customer-facing website paired with centrally managed digital menu boards, keeping updates consistent across ten locations.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="work-card" data-fade>
+            <a class="work-card__link" href="#contact">
+              <div class="work-card__media reveal-img"><img src="images/case-invoice-dashboard.jpg" alt="Anonymized screenshot of a custom invoice dashboard with approval and reporting tools" width="1200" height="900" loading="lazy"></div>
+              <div class="work-card__info">
+                <span class="work-card__cat">Custom software · Construction</span>
+                <h3 class="work-card__title">From job details to approved invoices</h3>
+                <p class="work-card__result">A purpose-built invoicing app brings job details, rate lists, approvals and reporting into one tool. The screenshot uses sample records.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="work-card" data-fade>
+            <a class="work-card__link" href="#contact">
+              <div class="work-card__media reveal-img"><img src="images/case-nas-access.jpg" alt="Redacted screenshot of the team's NAS secure sign-in approval screen" width="1200" height="900" loading="lazy"></div>
+              <span class="work-card__badge work-card__badge--live">15–20 users</span>
+              <div class="work-card__info">
+                <span class="work-card__cat">Private file hub · Secure NAS access</span>
+                <h3 class="work-card__title">A private file hub built for the team</h3>
+                <p class="work-card__result">A Dropbox-like workspace on physical NAS storage, used by a 15–20 person team. The image shows its secure sign-in flow; account details are redacted.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="work-card" data-fade>
+            <a class="work-card__link" href="#contact">
+              <div class="work-card__media reveal-img"><img src="images/case-auto-photo.jpg" alt="Matte-finish vehicle photographed in a professional detailing studio" width="1200" height="900" loading="lazy"></div>
+              <span class="work-card__badge work-card__badge--live">Ongoing</span>
+              <div class="work-card__info">
+                <span class="work-card__cat">Local SEO · Food &amp; automotive</span>
+                <h3 class="work-card__title">Build local visibility over time</h3>
+                <p class="work-card__result">Ongoing SEO for local restaurant and automotive-service brands, focused on making their services easier to discover in search.</p>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <p class="work__note" data-fade>Want to see one of these built for your business? <a href="#contact">Ask for a free mock-up.</a></p>
+      </div>
+    </section>
+
+    <!-- ================= 4. SERVICES ================= -->
+    <section class="section services" id="services">
+      <svg class="hex-float" data-speed="0.8" style="--size:280px; top:6%; left:-110px;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="0.4" style="--size:160px; bottom:8%; right:4%;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">What we build</p>
+          <h2 class="section-title" data-reveal>
+            <span class="line"><span>Websites &amp; apps</span></span>
+            <span class="line"><span>that pay for themselves</span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+          <p class="section-lead">From a sharper customer experience to the systems that keep work moving, our team brings strategy, design and engineering together.</p>
+        </header>
+
+        <div class="services__grid">
+          <article class="card" data-fade>
+            <span class="card__num">01</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9.5 8.5 7.5 10l2 1.5M14.5 8.5l2 1.5-2 1.5"/></svg>
+            </span>
+            <h3 class="card__title">Business Websites</h3>
+            <p class="card__text">High-performing websites designed around the customer journey, your brand and the actions that matter to your business.</p>
+          </article>
+
+          <article class="card" data-fade>
+            <span class="card__num">02</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2l2.4 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 9H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+            </span>
+            <h3 class="card__title">Online Ordering</h3>
+            <p class="card__text">Ordering flows, menus and customer touchpoints that connect your website to the way your team serves people.</p>
+          </article>
+
+          <article class="card" data-fade>
+            <span class="card__num">03</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+            </span>
+            <h3 class="card__title">Custom Web Apps</h3>
+            <p class="card__text">Purpose-built apps for the bookings, billing, staff workflows and reporting that generic tools don't handle well.</p>
+          </article>
+
+          <article class="card" data-fade>
+            <span class="card__num">04</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="17" rx="1.5"/><path d="M9 6h6M9 9.5h6M9 13h4M10 22h4M12 19v3"/></svg>
+            </span>
+            <h3 class="card__title">Digital Menu Boards</h3>
+            <p class="card__text">Centrally managed screens with scheduled menus, quick updates and clear controls for multi-location operators.</p>
+          </article>
+          <article class="card" data-fade>
+            <span class="card__num">05</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h5M10.5 8.5v5"/></svg>
+            </span>
+            <h3 class="card__title">SEO &amp; Search Growth</h3>
+            <p class="card__text">Technical foundations, helpful local pages and ongoing optimization that make it easier for nearby customers to discover your business.</p>
+          </article>
+          <article class="card" data-fade>
+            <span class="card__num">06</span>
+            <span class="hex-badge">
+              <svg aria-hidden="true"><use href="#hex"/></svg>
+              <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg>
+            </span>
+            <h3 class="card__title">Business Systems</h3>
+            <p class="card__text">Shared file hubs, team workflows and on-site storage that help growing teams keep their information organized and accessible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. MENU BOARD LIVE DEMO ================= -->
+    <section class="section menu-section" id="menu-displays">
+      <svg class="hex-float" data-speed="1" style="--size:240px; top:10%; right:-80px;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="0.5" style="--size:120px; bottom:12%; left:6%;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container menu-feature">
+
+        <!-- Screen mockup. Each menu is a .screen__menu block — edit items/prices here.
+             data-soldout-demo marks the items the demo toggles to "Sold out". -->
+        <div class="screen-wrap" data-fade>
+          <div class="screen" data-menu-screen aria-label="Demo of a digital menu display">
+            <div class="screen__display">
+              <div class="screen__top">
+                <span class="screen__brand">Maple Street Café</span>
+                <span class="screen__live"><i></i>Live</span>
+              </div>
+
+              <div class="screen__period">
+                <span class="screen__period-label" data-period-label>Breakfast</span>
+                <span class="screen__period-time" data-period-time>7:00 – 11:00 AM</span>
+              </div>
+              <div class="screen__progress" data-menu-progress><span></span></div>
+
+              <div class="screen__menus">
+                <div class="screen__menu is-active" data-menu data-label="Breakfast" data-time="7:00 – 11:00 AM" data-clock="8:30 AM">
+                  <ul class="screen__items">
+                    <li class="screen__item"><span class="item__name">Eggs Benedict</span><span class="item__dots"></span><span class="item__price">$12.95</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item" data-soldout-demo><span class="item__name">Avocado Toast</span><span class="item__dots"></span><span class="item__price">$10.50</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Pancake Stack</span><span class="item__dots"></span><span class="item__price">$9.75</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item" data-soldout-demo><span class="item__name">Blueberry Muffin</span><span class="item__dots"></span><span class="item__price">$3.25</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Breakfast Wrap</span><span class="item__dots"></span><span class="item__price">$8.95</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Latte</span><span class="item__dots"></span><span class="item__price">$4.50</span><span class="soldout">Sold out</span></li>
+                  </ul>
+                  <div class="screen__promo">
+                    <span class="screen__promo-hex">Deal</span>
+                    <span><strong>Coffee + Muffin $5.99</strong><small>Until 11 AM every day</small></span>
+                  </div>
+                </div>
+
+                <div class="screen__menu" data-menu data-label="Lunch" data-time="11:00 AM – 3:00 PM" data-clock="12:15 PM" aria-hidden="true">
+                  <ul class="screen__items">
+                    <li class="screen__item" data-soldout-demo><span class="item__name">Butter Chicken Bowl</span><span class="item__dots"></span><span class="item__price">$15.95</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Club Sandwich</span><span class="item__dots"></span><span class="item__price">$13.50</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Caesar Salad</span><span class="item__dots"></span><span class="item__price">$11.25</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item" data-soldout-demo><span class="item__name">Soup of the Day</span><span class="item__dots"></span><span class="item__price">$6.95</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Veggie Burger</span><span class="item__dots"></span><span class="item__price">$14.25</span><span class="soldout">Sold out</span></li>
+                    <li class="screen__item"><span class="item__name">Iced Tea</span><span class="item__dots"></span><span class="item__price">$3.75</span><span class="soldout">Sold out</span></li>
+                  </ul>
+                  <div class="screen__promo">
+                    <span class="screen__promo-hex">Combo</span>
+                    <span><strong>Any Bowl + Drink $17.99</strong><small>Lunch special · 11 AM – 3 PM</small></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="screen__footer">
+                <span data-screen-clock>8:30 AM</span>
+                <span>Scan to order ▸</span>
+              </div>
+            </div>
+          </div>
+          <div class="screen__stand" aria-hidden="true"></div>
+          <p class="screen-status" data-menu-status>Live demo — watch the menu update itself.</p>
+          <button class="demo-toggle" type="button" data-menu-toggle aria-pressed="false">Pause demo</button>
+        </div>
+
+        <div class="menu-feature__copy">
+          <header class="section-head section-head--tight">
+            <p class="eyebrow">Live demo · Digital menu boards</p>
+            <h2 class="section-title" data-reveal>
+              <span class="line"><span>This is real code,</span></span>
+              <span class="line"><span>not a mock-up</span></span>
+            </h2>
+            <span class="divider" aria-hidden="true"></span>
+            <p class="section-lead">The screen on the left is running the same logic your boards would. Change a price or mark an item sold out from your phone and every TV updates in seconds. Breakfast, lunch and dinner switch automatically.</p>
+          </header>
+
+          <div class="tiles">
+            <div class="tile" data-fade>
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+              </span>
+              <div>
+                <h3>Updates in seconds</h3>
+                <p>Sold out? Price change? Every screen updates instantly — no reprinting, no ladder.</p>
+              </div>
+            </div>
+            <div class="tile" data-fade>
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v3l2 1"/></svg>
+              </span>
+              <div>
+                <h3>Runs on a schedule</h3>
+                <p>Set it once. Menus and specials change by time of day on their own.</p>
+              </div>
+            </div>
+            <div class="tile" data-fade>
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+              </span>
+              <div>
+                <h3>Sells the right items</h3>
+                <p>Put high-margin combos front and centre and stop staff answering “what's available?”</p>
+              </div>
+            </div>
+          </div>
+
+          <a class="btn btn--primary magnetic menu-feature__cta" href="#contact">Get a menu board quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. PRICING ================= -->
+    <!--
+      PRICING — placeholder "starting at" numbers in CAD. Edit the <strong> amounts and the bullet lists.
+      Keep them honest: "from" prices filter out tire-kickers and make people comfortable reaching out.
+    -->
+    <section class="section pricing" id="pricing">
+      <svg class="hex-float" data-speed="0.7" style="--size:260px; top:8%; left:-100px;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="0.5" style="--size:140px; bottom:10%; right:8%;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Pricing</p>
+          <h2 class="section-title" data-reveal>
+            <span class="line"><span>Fixed prices,</span></span>
+            <span class="line"><span>no surprises</span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+          <p class="section-lead">Every project gets a written quote before any work starts. These are typical starting points — your quote depends on pages and features.</p>
+        </header>
+
+        <div class="pricing__grid">
+          <article class="price-card" data-fade>
+            <h3 class="price-card__name">Launch Site</h3>
+            <p class="price-card__for">One-page site for a café, salon, trades or service business</p>
+            <p class="price-card__price"><small>from</small><strong>$500</strong><span>CAD</span></p>
+            <ul class="price-card__list">
+              <li>Custom design, hand-coded</li>
+              <li>Mobile-first, loads in under 2 s</li>
+              <li>Menu / services, hours, map, reviews</li>
+              <li>Click-to-call, text &amp; enquiry form</li>
+              <li>Google Business Profile setup</li>
+              <li>Live in about 2 weeks</li>
+            </ul>
+            <a class="btn btn--ghost magnetic" href="#contact">Start here</a>
+          </article>
+
+          <article class="price-card price-card--featured" data-fade>
+            <span class="price-card__flag">Most popular</span>
+            <h3 class="price-card__name">Restaurant Site + Ordering</h3>
+            <p class="price-card__for">Multi-page site with your own commission-free online ordering</p>
+            <p class="price-card__price"><small>from</small><strong>$2,500</strong><span>CAD</span></p>
+            <ul class="price-card__list">
+              <li>Everything in Launch Site</li>
+              <li>Pickup &amp; delivery ordering, paid direct to you</li>
+              <li>Orders to kitchen printer, tablet or email</li>
+              <li>Menu editable from your phone</li>
+              <li>Local SEO for “[cuisine] near me”</li>
+              <li>Optional digital menu boards</li>
+            </ul>
+            <a class="btn btn--primary magnetic" href="#contact">Get a quote</a>
+          </article>
+
+          <article class="price-card" data-fade>
+            <h3 class="price-card__name">Custom Web App</h3>
+            <p class="price-card__for">Bookings, loyalty, staff portals, dashboards — built around how you work</p>
+            <p class="price-card__price"><small>from</small><strong>$5,000</strong><span>CAD</span></p>
+            <ul class="price-card__list">
+              <li>Discovery session &amp; written spec</li>
+              <li>Design approved before build</li>
+              <li>Secure logins &amp; user roles</li>
+              <li>Payments, notifications, reporting</li>
+              <li>Hosted, backed up and monitored</li>
+              <li>Training for your team</li>
+            </ul>
+            <a class="btn btn--ghost magnetic" href="#contact">Talk it through</a>
+          </article>
+        </div>
+
+        <p class="pricing__note" data-fade>Monthly care plans (hosting, backups, security updates and small changes) from <strong>$49/mo</strong>. Digital menu boards quoted per screen.</p>
+      </div>
+    </section>
+
+    <!-- ================= 7. PROCESS ================= -->
+    <section class="section process-section" id="process">
+      <svg class="hex-float" data-speed="0.9" style="--size:200px; top:12%; left:-70px;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title" data-reveal>
+            <span class="line"><span>Four steps,</span></span>
+            <span class="line"><span>zero jargon</span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+        </header>
+
+        <div class="process">
+          <div class="process__line" aria-hidden="true"><span class="process__line-fill"></span></div>
+          <ol class="process__steps process__steps--4">
+            <li class="process__step" data-fade>
+              <div class="process__badge"><svg aria-hidden="true"><use href="#hex"/></svg><span>01</span></div>
+              <div>
+                <h3>Text or call</h3>
+                <p>Share what you're trying to solve. The team will ask focused questions and outline a clear scope and quote.</p>
+              </div>
+            </li>
+            <li class="process__step" data-fade>
+              <div class="process__badge"><svg aria-hidden="true"><use href="#hex"/></svg><span>02</span></div>
+              <div>
+                <h3>Design first</h3>
+                <p>Review the direction and key screens with us before development begins.</p>
+              </div>
+            </li>
+            <li class="process__step" data-fade>
+              <div class="process__badge"><svg aria-hidden="true"><use href="#hex"/></svg><span>03</span></div>
+              <div>
+                <h3>Build &amp; test</h3>
+                <p>Design, engineering and search essentials work together, then we test the experience across devices.</p>
+              </div>
+            </li>
+            <li class="process__step" data-fade>
+              <div class="process__badge"><svg aria-hidden="true"><use href="#hex"/></svg><span>04</span></div>
+              <div>
+                <h3>Launch &amp; support</h3>
+                <p>We launch together and stay available for the next iteration, improvement or new idea.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. ABOUT ================= -->
+    <section class="section about" id="about">
+      <svg class="hex-float" data-speed="0.6" style="--size:260px; bottom:-60px; right:-90px;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <div class="about__intro">
+          <header class="section-head section-head--tight">
+            <p class="eyebrow">About</p>
+            <h2 class="section-title" data-reveal>
+              <span class="line"><span>A focused team.</span></span>
+              <span class="line"><span>Built around you.</span></span>
+            </h2>
+            <span class="divider" aria-hidden="true"></span>
+            <p class="section-lead">Bits &amp; Works is an Ontario-based digital studio. You work with a close-knit team across strategy, design, development, SEO and business systems—with Raj as your direct point of contact from the first conversation through launch.</p>
+            <p class="section-lead">Our work ranges from customer-facing restaurant platforms and local search programs to custom operations software and an on-site file system used by a 15–20 person team. We bring the right mix of skills together for the project, without handing you off between layers of account management.</p>
+
+            <ul class="about__facts" data-fade>
+              <li><strong>One team</strong><span>Strategy through delivery</span></li>
+              <li><strong>Built to fit</strong><span>Tools shaped around your work</span></li>
+              <li><strong>Ontario-based</strong><span>Local collaboration, remote-ready</span></li>
+            </ul>
+          </header>
+
+          <div class="about__media" data-fade>
+            <svg class="about__outline" aria-hidden="true"><use href="#hex"/></svg>
+            <figure class="about__img hex-mask reveal-img" data-reveal-shape="hex">
+              <img src="images/raj-profile.jpg" alt="Raj, Bits &amp; Works founder" width="600" height="692" loading="lazy">
+            </figure>
+            <figure class="about__photo-secondary">
+              <img src="images/raj-casual.jpg" alt="A second portrait of Raj, Bits &amp; Works founder" width="600" height="692" loading="lazy">
+              <figcaption>Raj · Studio lead</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. FAQ ================= -->
+    <section class="section faq" id="faq">
+      <svg class="hex-float" data-speed="0.6" style="--size:240px; top:20%; right:-90px;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">Questions</p>
+          <h2 class="section-title" data-reveal>
+            <span class="line"><span>Frequently asked</span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+        </header>
+
+        <div class="faq__list">
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">How is your online ordering different from Uber Eats or DoorDash?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-1" role="region"><div><p>Those apps take a cut of every order — often 20–30%. With your own ordering system, customers order on your website and pay you directly. You pay a one-time build cost and normal card-processing fees, and you keep the customer's details for repeat business. Many restaurants keep the apps for discovery and move regulars to their own site.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">How much does a website cost?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-2" role="region"><div><p>Starting prices are listed above. Every project gets a fixed, written quote before any work starts — the price depends on the number of pages and features like ordering, booking or a members area. No hourly billing surprises.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">How long does it take?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-3" role="region"><div><p>A one-page site usually goes live in about two weeks once the quote is approved. A restaurant site with ordering takes 3–5 weeks. Custom apps get a timeline in the written spec.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">Can I update the site myself?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-4" role="region"><div><p>Yes. Menus, prices, hours and specials can be made editable for your team. For bigger changes, reach out to us — ongoing support and larger improvements can be scoped to fit.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">Do I own the website?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-5" role="region"><div><p>Completely. The code, the domain, the content and the hosting account are registered to you. If you ever want to take it elsewhere, you can.</p></div></div>
+          </div>
+          <div class="faq__item" data-fade>
+            <h3 class="faq__h"><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6">What areas do you serve?<span class="faq__icon" aria-hidden="true"></span></button></h3>
+            <div class="faq__a" id="faq-6" role="region"><div><p>We're based in Ontario and can meet local businesses in person. We also collaborate remotely with teams across Canada, the United States, and worldwide.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <svg class="hex-float" data-speed="0.8" style="--size:320px; top:-80px; left:-120px;" aria-hidden="true"><use href="#hex"/></svg>
+      <svg class="hex-float" data-speed="1.1" style="--size:140px; bottom:10%; right:6%;" aria-hidden="true"><use href="#hex"/></svg>
+
+      <div class="container contact__grid">
+        <div class="contact__copy">
+          <p class="eyebrow">Let's talk</p>
+          <h2 class="section-title contact__title" data-reveal>
+            <span class="line"><span>Let's talk about</span></span>
+            <span class="line"><span>what your team</span></span>
+            <span class="line"><span><em>needs next.</em></span></span>
+          </h2>
+          <span class="divider" aria-hidden="true"></span>
+          <p class="section-lead">Tell us what you are building or where work gets stuck. We will bring the right people into the conversation and respond within one business day.</p>
+
+          <div class="contact__actions">
+            <a class="contact-btn magnetic" href="sms:+15199926711?body=Hi%20Raj%2C%20I%27d%20like%20a%20quote%20for%20my%20business.">
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span><small>Text (fastest)</small><strong>+1 (519) 992-6711</strong></span>
+            </a>
+            <!-- WhatsApp: number in international format without + or spaces -->
+            <a class="contact-btn magnetic" href="https://wa.me/15199926711?text=Hi%20Raj%2C%20I%27d%20like%20a%20quote%20for%20my%20business." target="_blank" rel="noopener">
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 7.9 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.2-1.7-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-1.7z"/></svg>
+              </span>
+              <span><small>WhatsApp</small><strong>Message on WhatsApp</strong></span>
+            </a>
+            <a class="contact-btn magnetic" href="tel:+15199926711">
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              </span>
+              <span><small>Call</small><strong>+1 (519) 992-6711</strong></span>
+            </a>
+            <a class="contact-btn magnetic" href="mailto:patelraj.ca@outlook.com">
+              <span class="hex-badge">
+                <svg aria-hidden="true"><use href="#hex"/></svg>
+                <svg class="hex-badge__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+              </span>
+              <span><small>Email</small><strong>patelraj.ca@outlook.com</strong></span>
+            </a>
+          </div>
+        </div>
+
+        <form class="form" id="contact-form" action="https://formspree.io/f/mnqoavke" method="post" data-fade>
+          <div class="form__grid">
+            <div class="field">
+              <input type="text" id="f-name" name="name" placeholder=" " autocomplete="name" required>
+              <label for="f-name">Your name *</label>
+            </div>
+            <div class="field">
+              <input type="text" id="f-business" name="business" placeholder=" " autocomplete="organization">
+              <label for="f-business">Business name</label>
+            </div>
+            <div class="field">
+              <input type="tel" id="f-phone" name="phone" placeholder=" " autocomplete="tel" required>
+              <label for="f-phone">Phone (for a quick text back) *</label>
+            </div>
+            <div class="field">
+              <input type="email" id="f-email" name="email" placeholder=" " autocomplete="email">
+              <label for="f-email">Email</label>
+            </div>
+            <div class="field field--full">
+              <select id="f-service" name="service" required>
+                <option value="" disabled selected hidden></option>
+                <option>New website</option>
+                <option>Website + online ordering</option>
+                <option>Custom web app</option>
+                <option>Digital menu boards</option>
+                <option>Fix / improve my current site</option>
+                <option>Not sure yet — let's talk</option>
+              </select>
+              <label for="f-service">What do you need? *</label>
+            </div>
+            <div class="field field--full">
+              <textarea id="f-message" name="message" placeholder=" " rows="5" required></textarea>
+              <label for="f-message">A sentence or two about your business *</label>
+            </div>
+            <!-- Spam trap (leave empty) -->
+            <input class="honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+          <div class="form__footer">
+            <p class="form__note">* Required. No spam, no mailing list.</p>
+            <button class="btn btn--primary magnetic" type="submit">Request a quote</button>
+          </div>
+          <p class="form__status" data-form-status role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 11. FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#home" class="logo" aria-label="Bits &amp; Works — back to top">
+            <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true">
+              <use href="#hex" class="logo__outer"/>
+              <polygon class="logo__inner" points="50 30 67 40 67 60 50 70 33 60 33 40"/>
+            </svg>
+            <span class="logo__text">
+              <span class="logo__name">Bits &amp; Works</span>
+              <span class="logo__tag">Digital Studio</span>
+            </span>
+          </a>
+          <p>Websites, custom software, local SEO and business systems for ambitious teams in Ontario, across the United States, and worldwide.</p>
+        </div>
+
+        <div>
+          <h3>Contact</h3>
+          <ul class="footer__list">
+            <li><a href="sms:+15199926711">Text +1 (519) 992-6711</a></li>
+            <li><a href="tel:+15199926711">Call +1 (519) 992-6711</a></li>
+            <li><a href="mailto:patelraj.ca@outlook.com">patelraj.ca@outlook.com</a></li>
+            <li>Ontario, Canada</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+          <ul class="footer__list">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- SOCIAL LINKS: add a "Follow" column here once your Instagram / Facebook / LinkedIn exist.
+             Example:
+             <div><h3>Follow</h3><div class="socials">
+               <a class="social" href="https://instagram.com/YOURHANDLE" aria-label="Instagram" target="_blank" rel="noopener">…</a>
+             </div></div> -->
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span data-year>2026</span> Bits &amp; Works. All rights reserved.</p>
+        <button class="to-top magnetic" type="button" data-to-top>
+          Back to top
+          <span class="to-top__hex">
+            <svg aria-hidden="true"><use href="#hex"/></svg>
+            <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -108,8 +108,13 @@
   const nameInput = $('#customer-name');
   const previewEl = $('#order-preview');
   const smsLink = $('#sms-order-link');
+  const smsLabel = $('#sms-order-label');
   const waLink = $('#whatsapp-order-link');
   const copyOrderBtn = $('#copy-order-btn');
+
+  function isTrialSelected() {
+    return !planSelect || planSelect.value.toLowerCase().includes('free trial');
+  }
 
   function cleanHex(value) {
     return value.toUpperCase().replace(/[^0-9A-F]/g, '').slice(0, 12);
@@ -123,18 +128,25 @@
   function buildOrderMessage() {
     const hex = cleanHex(macInput ? macInput.value : '');
     const macFormatted = hex.length ? formatMac(hex) : '00:1A:79:XX:XX:XX';
-    const plan = planSelect ? planSelect.value : '6 Months - $48';
+    const plan = planSelect ? planSelect.value : '2-Day Free Trial - $0';
     const device = deviceSelect ? deviceSelect.value : 'STBemu';
     const name = nameInput ? nameInput.value.trim() : '';
+    const trial = isTrialSelected();
 
     const lines = [
-      'Hi! I would like to activate my IPTV service.',
+      trial
+        ? 'Hi! I would like to start the 2-day free IPTV trial ($0).'
+        : 'Hi! I would like to continue / activate my IPTV service.',
       `Plan: ${plan}`,
       `Device / App: ${device}`,
       `MAC Address: ${macFormatted}`,
     ];
     if (name) lines.push(`Name: ${name}`);
-    lines.push('Payment: Interac e-Transfer to niyatipatel2702@gmail.com');
+    lines.push(
+      trial
+        ? 'No payment needed to start — I will pay via Interac if I decide to continue.'
+        : 'Payment: Interac e-Transfer to niyatipatel2702@gmail.com'
+    );
     return lines.join('\n');
   }
 
@@ -169,6 +181,7 @@
 
     const encoded = encodeURIComponent(message);
     if (smsLink) smsLink.href = `sms:${PHONE}?body=${encoded}`;
+    if (smsLabel) smsLabel.textContent = isTrialSelected() ? 'Request Free Trial' : 'Text Order & MAC';
     if (waLink) waLink.href = `https://wa.me/${WHATSAPP_NUM}?text=${encoded}`;
   }
 

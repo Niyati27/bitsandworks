@@ -512,6 +512,89 @@ h1, h2, h3 {
 .step strong { color: var(--white); }
 
 /* ---------- Pricing ---------- */
+.trial-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.25rem;
+  margin-bottom: 2rem;
+  padding: clamp(1.6rem, 3.5vw, 2.25rem);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at 90% 50%, rgba(76, 224, 179, 0.16), transparent 55%),
+    linear-gradient(135deg, rgba(79, 209, 224, 0.16), rgba(6, 20, 35, 0.92));
+  border: 1.5px solid rgba(76, 224, 179, 0.65);
+  box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8), 0 0 38px rgba(76, 224, 179, 0.14);
+}
+.trial-banner__copy { flex: 1 1 380px; }
+.trial-banner__badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ok);
+  color: var(--navy-950);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.trial-banner__copy h3 { font-size: clamp(2.1rem, 4.2vw, 2.9rem); }
+.trial-banner__copy p { margin-top: 0.45rem; font-size: 0.96rem; max-width: 58ch; }
+.trial-banner__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.35rem;
+  margin-top: 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--white);
+}
+.trial-banner__perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.trial-banner__perks li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+.trial-banner__cta {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+}
+@media (min-width: 780px) {
+  .trial-banner__cta { justify-items: end; }
+}
+.trial-banner__price {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+.trial-banner__price strong {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 4.5rem;
+  line-height: 0.88;
+  color: var(--ok);
+}
+
+.after-trial-label {
+  margin-bottom: 1.25rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .pricing {
   display: grid;
   gap: 1.35rem;
